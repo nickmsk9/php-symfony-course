@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if ! docker compose ps --status running --services 2>/dev/null | grep -qx web; then
+    echo 'Запусти OrbStack. В папке learn-symfony выполни docker compose up -d. Затем повтори команду.' >&2
+    exit 1
+fi
+exec docker compose exec -T web php lessons/basics/check.php "${1:-}"

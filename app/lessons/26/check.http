@@ -1,0 +1,24 @@
+# Запускай по одному запросу. Статус проверяется в окне ответа.
+@base = http://127.0.0.1:18122
+
+### GET /login → 200
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/login
+
+> {%
+    client.test("HTTP 200", function () {
+        client.assert(response.status === 200, "Получен HTTP " + response.status);
+    });
+%}
+
+### GET /register → 200
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/register
+
+> {%
+    client.test("HTTP 200", function () {
+        client.assert(response.status === 200, "Получен HTTP " + response.status);
+    });
+%}

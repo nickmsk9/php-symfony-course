@@ -1,0 +1,8 @@
+{
+    "name": "nick/practice49",
+    "autoload": {
+        "psr-4": {
+            "Practice49\\": "src/"
+        }
+    }
+}

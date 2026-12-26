@@ -1,0 +1,37 @@
+# Запускай по одному запросу. Статус проверяется в окне ответа.
+@base = http://127.0.0.1:18122
+# Замени на существующий ID в своей учебной базе
+@future = 2
+
+### GET /films → 200
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/films
+
+> {%
+    client.test("HTTP 200", function () {
+        client.assert(response.status === 200, "Получен HTTP " + response.status);
+    });
+%}
+
+### GET /films/{{future}} → 404
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/films/{{future}}
+
+> {%
+    client.test("HTTP 404", function () {
+        client.assert(response.status === 404, "Получен HTTP " + response.status);
+    });
+%}
+
+### GET /api/films/{{future}} → 404
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/api/films/{{future}}
+
+> {%
+    client.test("HTTP 404", function () {
+        client.assert(response.status === 404, "Получен HTTP " + response.status);
+    });
+%}

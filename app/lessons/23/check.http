@@ -1,0 +1,15 @@
+# Запускай по одному запросу. Статус проверяется в окне ответа.
+@base = http://127.0.0.1:18122
+# Замени на существующий ID в своей учебной базе
+@draft = 2
+
+### GET /manage/news/{{draft}}/delete → 405
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/manage/news/{{draft}}/delete
+
+> {%
+    client.test("HTTP 405", function () {
+        client.assert(response.status === 405, "Получен HTTP " + response.status);
+    });
+%}

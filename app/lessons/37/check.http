@@ -1,0 +1,13 @@
+# Запускай по одному запросу. Статус проверяется в окне ответа.
+@base = http://127.0.0.1:18122
+
+### GET /me/favorites → 302
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/me/favorites
+
+> {%
+    client.test("HTTP 302", function () {
+        client.assert(response.status === 302, "Получен HTTP " + response.status);
+    });
+%}

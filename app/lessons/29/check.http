@@ -1,0 +1,50 @@
+# Запускай по одному запросу. Статус проверяется в окне ответа.
+@base = http://127.0.0.1:18122
+# Замени на существующий ID в своей учебной базе
+@published = 1
+# Замени на существующий ID в своей учебной базе
+@draft = 2
+
+### GET /api/news → 200
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/api/news
+
+> {%
+    client.test("HTTP 200", function () {
+        client.assert(response.status === 200, "Получен HTTP " + response.status);
+    });
+%}
+
+### GET /api/news/{{published}} → 200
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/api/news/{{published}}
+
+> {%
+    client.test("HTTP 200", function () {
+        client.assert(response.status === 200, "Получен HTTP " + response.status);
+    });
+%}
+
+### GET /api/news/{{draft}} → 404
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/api/news/{{draft}}
+
+> {%
+    client.test("HTTP 404", function () {
+        client.assert(response.status === 404, "Получен HTTP " + response.status);
+    });
+%}
+
+### GET /api/news?q=zz_NotFound_384 → 200
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/api/news?q=zz_NotFound_384
+
+> {%
+    client.test("HTTP 200", function () {
+        client.assert(response.status === 200, "Получен HTTP " + response.status);
+    });
+%}

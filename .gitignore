@@ -1,0 +1,11 @@
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
+vendor/
+app/var/
+app/config/reference.php
+app/public/bundles/
+.phpunit.cache/
+*.log

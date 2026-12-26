@@ -1,0 +1,35 @@
+# Запускай по одному запросу. Статус проверяется в окне ответа.
+@base = http://127.0.0.1:18122
+
+### GET /catalog → 200
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/catalog
+
+> {%
+    client.test("HTTP 200", function () {
+        client.assert(response.status === 200, "Получен HTTP " + response.status);
+    });
+%}
+
+### GET /catalog/1 → 200
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/catalog/1
+
+> {%
+    client.test("HTTP 200", function () {
+        client.assert(response.status === 200, "Получен HTTP " + response.status);
+    });
+%}
+
+### GET /catalog/999999 → 404
+# @no-redirect
+# @no-cookie-jar
+GET {{base}}/catalog/999999
+
+> {%
+    client.test("HTTP 404", function () {
+        client.assert(response.status === 404, "Получен HTTP " + response.status);
+    });
+%}

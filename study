@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if ! docker compose ps --status running --services | grep -qx web; then
+  echo 'Запусти OrbStack и выполни docker compose up -d в папке learn-symfony.' >&2
+  exit 1
+fi
+case "${1:-}" in
+  run)
+    case "${2:-}" in
+      01|02|03) name=task;;
+      04|05|06|13|30) name=run;;
+      *) echo 'Пример: ./study run 01. Доступны 01–06, 13 и 30.' >&2; exit 2;;
+    esac
+    file="lessons/$2/$name.php"
+    if [ ! -f "app/$file" ]; then echo "Сначала создай app/$file по заданию урока $2." >&2; exit 1;fi
+    exec docker compose exec -T web php "$file";;
+  shell) exec docker compose exec web bash;;
+  doctor)
+    docker compose exec -T web php -v
+    docker compose exec -T web php bin/console --version
+    docker compose exec -T web php lessons/check.php 15
+    exec docker compose exec -T web php lessons/check.php 07;;
+  *) exec docker compose exec -T web php lessons/check.php "${1:-}";;
+esac
